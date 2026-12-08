@@ -2,18 +2,22 @@
  "T": 10,
  "M": 50000,
  "sku": {
-  "A": {"nombre": "Carton o master 20 kg", "LT": 1, "LS": 100, "I0": 100, "D": [0, 0, 80, 100, 0, 150, 120, 0, 180, 140]},
-  "B": {"nombre": "Cajeta congelada 2 kg", "LT": 1, "LS": 1500, "I0": 900, "D": [0, 0, 0, 0, 0, 200, 0, 0, 300, 0]},
-  "C": {"nombre": "Etiqueta master", "LT": 2, "LS": 500, "I0": 300},
-  "D": {"nombre": "Camaron clasificado (kg)", "LT": 1, "LS": 4000, "I0": 5000},
-  "E": {"nombre": "Funda / panal", "LT": 3, "LS": 3000, "I0": 4000},
-  "F": {"nombre": "Etiqueta cajeta", "LT": 2, "LS": 5000, "I0": 5000}
+  "A": {"nombre": "Master empacado 20 kg", "LT": 1, "LS": 100, "I0": 100, "D": [0, 0, 80, 100, 0, 150, 120, 0, 180, 140]},
+  "B": {"nombre": "Cajeta empacada 2 kg", "LT": 1, "LS": 1500, "I0": 900, "D": [0, 0, 0, 0, 0, 200, 0, 0, 300, 0]},
+  "C": {"nombre": "master vacio", "LT": 2, "LS": 500, "I0": 300},
+  "D": {"nombre": "Etiqueta secundaria", "LT": 2, "LS": 500, "I0": 300},
+  "E": {"nombre": "Camaron (kg)", "LT": 1, "LS": 4000, "I0": 5000},
+  "F": {"nombre": "Funda / panal", "LT": 3, "LS": 3000, "I0": 4000},
+  "G": {"nombre": "Etiqueta primaria", "LT": 2, "LS": 5000, "I0": 5000},
+  "H": {"nombre": "Cajeta vacia", "LT": 2, "LS": 3000, "I0": 4000}
  },
  "bom": [
   ["B", "A", 10],
   ["C", "A", 1],
-  ["D", "B", 2],
-  ["E", "B", 1],
-  ["F", "B", 1]
+  ["D", "A", 1],
+  ["E", "B", 2],
+  ["F", "B", 1],
+  ["G", "B", 1],
+  ["H", "B", 1]
  ]
 }
