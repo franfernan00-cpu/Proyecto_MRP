@@ -1,0 +1,13 @@
+{
+ "T": 10,
+ "M": 50000,
+ "sku": {
+  "A": {"nombre":"Caja master 20 kg","LT":1,"LS":100,"I0":100,"D":[0,0,80,100,0,150,120,0,180,140]},
+  "B": {"nombre":"Cajita congelada 2 kg","LT":1,"LS":1500,"I0":900,"D":[0,0,0,0,0,200,0,0,300,0]},
+  "C": {"nombre":"Carton master","LT":2,"LS":500,"I0":300},
+  "D": {"nombre":"Camaron clasificado (kg)","LT":1,"LS":4000,"I0":5000},
+  "E": {"nombre":"Cajita impresa","LT":3,"LS":3000,"I0":4000},
+  "F": {"nombre":"Funda","LT":2,"LS":5000,"I0":5000}
+ },
+ "bom": [["B","A",10],["C","A",1],["D","B",2],["E","B",1],["F","B",1]]
+}
