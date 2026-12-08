@@ -1,10 +1,10 @@
 # Proyecto MRP (MILP)
 
-Planificación de requerimientos de materiales para empaque de camarón congelado (6 SKU, 3 niveles, 10 días), resuelta con HiGHS vía `scipy.optimize.milp`.
+Planificación de requerimientos de materiales para empaque de camarón congelado (8 SKU, 3 niveles, 10 días), resuelta con HiGHS vía `scipy.optimize.milp`.
 
 ## Archivos
 
-- `datos.json`: horizonte, cota `M`, parámetros por SKU (`A`–`F`) y lista de materiales (BOM).
+- `datos.json`: horizonte, cota `M`, parámetros por SKU (`A`–`H`) y lista de materiales (BOM).
 - `mrp.py`: formulación MILP, validación de saldos y lotes, y comparación sin lotes mínimos.
 - `resultados.csv`: salida generada por `mrp.py`.
 
@@ -24,5 +24,5 @@ python mrp.py
 
 ## Salida esperada
 
-- Consola: estado óptimo, `z = 108230.0`, `gap = 0.0` y escenario base sin lotes mínimos (`z = 73430.0`).
+- Consola: estado óptimo, `z = 126230.0`, `gap = 0.0` y escenario base sin lotes mínimos (`z = 84670.0`).
 - Archivo generado: `resultados.csv` (requerimiento bruto, liberación, recepción e inventario final por SKU).
