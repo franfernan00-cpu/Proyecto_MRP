@@ -1,28 +1,23 @@
 # Proyecto MRP (MILP)
 
-Planificación de requerimientos de materiales para empaque de camarón congelado (8 SKU, 3 niveles, 10 días), resuelta con HiGHS vía `scipy.optimize.milp`.
+Modelo de planificación de requerimientos de materiales y liberación de órdenes para el **ensamble de una silla** (`SILLA-01`), con **6 SKUs**, horizonte de **8 semanas** y lotes mínimos, resuelto con HiGHS mediante `scipy.optimize.milp`.
 
-## Archivos
+## Ejecutar en Colab
+- [Abrir `mrp_silla.ipynb` en Google Colab](https://google.com)
 
-- `datos.json`: horizonte, cota `M`, parámetros por SKU (`A`–`H`) y lista de materiales (BOM).
-- `mrp.py`: formulación MILP, validación de saldos y lotes, y comparación sin lotes mínimos.
-- `resultados.csv`: salida generada por `mrp.py`.
+## Contenido
+- `mrp_silla.ipynb`: parámetros, formulación MILP, plan de liberaciones (`Z = 1860`) y tablas MRP por SKU.
 
-## Requisitos
+## Parámetros base
 
-```bash
-pip install numpy scipy
-```
+| SKU | Descripción | LT (sem) | Lote mín. (`LS`) | Inv. inicial (`I0`) |
+| :--- | :--- | :---: | :---: | :---: |
+| `SILLA-01` | Silla terminada | 1 | 20 | 25 |
+| `RESP-01` | Respaldo armado | 1 | 20 | 20 |
+| `ASIE-01` | Asiento armado | 1 | 20 | 20 |
+| `PATA-01` | Pata de madera | 1 | 100 | 100 |
+| `LIST-01` | Listón de madera | 2 | 100 | 100 |
+| `TABL-01` | Tablero acolchado | 1 | 30 | 30 |
 
-## Ejecución
-
-Coloca `mrp.py` y `datos.json` en la misma carpeta, abre una terminal ahí y ejecuta:
-
-```bash
-python mrp.py
-```
-
-## Salida esperada
-
-- Consola: estado óptimo, `z = 126230.0`, `gap = 0.0` y escenario base sin lotes mínimos (`z = 84670.0`).
-- Archivo generado: `resultados.csv` (requerimiento bruto, liberación, recepción e inventario final por SKU).
+- **BOM:** `1 RESP-01`, `1 ASIE-01` y `4 PATA-01` por `SILLA-01`; `4 LIST-01` por `RESP-01`; `1 TABL-01` por `ASIE-01`.
+- **Demanda externa (`SILLA-01`):** `[5, 10, 10, 15, 10, 15, 10, 10]`.
