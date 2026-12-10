@@ -3,7 +3,8 @@
 Modelo de planificación de requerimientos de materiales y liberación de órdenes para el **ensamble de una silla** (`SILLA-01`), con **6 SKUs**, horizonte de **8 semanas** y lotes mínimos, resuelto con HiGHS mediante `scipy.optimize.milp`.
 
 ## Ejecutar en Colab
-- [Abrir `Modelo_lineal_MRP_Ensamble_de_Silla.ipynb` en Google Colab](https://google.com)
+- [Abrir `Modelo_lineal_MRP_Ensamble_de_Silla.ipynb` en Google Colab](https://colab.research.google.com/github/franfernan00-cpu/Proyecto_MRP/blob/main/Modelo_lineal_MRP_Ensamble_de_Silla.ipynb)
+
 
 ## Contenido
 - `Modelo_lineal_MRP_Ensamble_de_Silla.ipynb`: parámetros, formulación MILP, plan de liberaciones (`Z = 1860`) y tablas MRP por SKU.
