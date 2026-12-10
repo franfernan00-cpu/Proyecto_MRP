@@ -7,6 +7,8 @@ Modelo de planificación de requerimientos de materiales y liberación de órden
 
 ## Contenido
 - `Modelo_lineal_MRP_Ensamble_de_Silla.ipynb`: parámetros, formulación MILP, plan de liberaciones (`Z = 1860`) y tablas MRP por SKU.
+- `Resultados_MRP_Silla.xlsx`: salida exportada con las hojas `Resumen`, `Liberaciones` y `SILLA-01` a `TABL-01`.
+
 
 ## Qué se ve en cada bloque del notebook
 
@@ -15,6 +17,7 @@ Modelo de planificación de requerimientos de materiales y liberación de órden
 3. **Bloque 3 — Formulación MILP:** crea las variables enteras `x` (unidades liberadas) y binarias `delta` (activación de lote), la función objetivo con peso `8 - periodo` y las **144 restricciones** (48 de balance acumulado, 48 de lote mínimo y 48 de enlace con `M`).
 4. **Bloque 4 — Solución y plan maestro:** ejecuta HiGHS, imprime el estado del solver, el óptimo **`Z = 1860`** y la tabla `PLAN DE LIBERACIONES DE PRODUCCIÓN` (qué SKU liberar y en qué semana).
 5. **Bloque 5 — Tablas MRP por SKU:** reconstruye semana a semana requerimiento bruto, liberación, recepciones planeadas (desfasadas por `LT`) e inventario final para validar que no haya saldos negativos.
+6. **Bloque 6 — Exportación a Excel:** genera `Resultados_MRP_Silla.xlsx` (hojas `Resumen`, `Liberaciones` y `SILLA-01` a `TABL-01`) y dispara la descarga en Colab.
 
 ## Parámetros base
 
